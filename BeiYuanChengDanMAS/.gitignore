@@ -1,0 +1,16 @@
+# 构建产物
+target/
+*.class
+
+# 日志
+*.log
+logs/
+
+# IDE
+*.iml
+
+**/target/
+.idea/
+
+# ELK 本地环境变量（可能包含密码）
+infra/elk/.env

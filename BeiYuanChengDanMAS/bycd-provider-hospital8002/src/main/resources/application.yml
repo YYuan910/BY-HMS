@@ -1,0 +1,47 @@
+# 本地只保留接入信息，业务配置见 Nacos：命名空间 dev / 分组 BYCD_GROUP
+server:
+  port: 8002
+
+spring:
+  application:
+    name: bycd-provider-hospital
+  profiles:
+    active: dev
+  config:
+    import:
+      - optional:nacos:bycd-common.yaml?group=BYCD_GROUP&refreshEnabled=true
+      - optional:nacos:bycd-hospital.yaml?group=BYCD_GROUP&refreshEnabled=true
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      config:
+        namespace: dev
+        group: BYCD_GROUP
+      discovery:
+        namespace: dev
+        # 本地开发隔离：避免连到同一 Nacos 里其他机器的实例，导致网关轮询到不可达 IP
+        group: ${BYCD_DISCOVERY_GROUP:BYCD_LOCAL}
+
+logging:
+  charset:
+    file: UTF-8
+    console: UTF-8
+  include-application-name: true
+  file:
+    name: ${LOG_HOME:./logs}/apps/${spring.application.name:app}/${spring.application.name:app}.log
+  structured:
+    format:
+      file: logstash
+    json:
+      context:
+        include: true
+      add:
+        service: ${spring.application.name:app}
+        env: ${BYCD_ENV:dev}
+  logback:
+    rollingpolicy:
+      max-file-size: 100MB
+      max-history: ${LOG_MAX_HISTORY:7}
+      total-size-cap: ${LOG_TOTAL_SIZE:1GB}
+  pattern:
+    correlation: "[%X{requestId:-}] "

@@ -1,0 +1,33 @@
+{
+  "index_patterns": ["bycd-logs-*"],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "index.lifecycle.name": "bycd-logs-policy"
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "level": { "type": "keyword" },
+        "service": { "type": "keyword" },
+        "application": { "type": "keyword" },
+        "env": { "type": "keyword" },
+        "requestId": { "type": "keyword" },
+        "userId": { "type": "keyword" },
+        "userType": { "type": "keyword" },
+        "event": { "type": "keyword" },
+        "method": { "type": "keyword" },
+        "path": { "type": "keyword" },
+        "status": { "type": "keyword" },
+        "costMs": { "type": "long" },
+        "route": { "type": "keyword" },
+        "logger_name": { "type": "keyword" },
+        "thread_name": { "type": "keyword" },
+        "message": { "type": "text" },
+        "stack_trace": { "type": "text" }
+      }
+    }
+  }
+}

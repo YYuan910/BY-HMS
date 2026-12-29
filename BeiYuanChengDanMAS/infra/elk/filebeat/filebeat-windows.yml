@@ -1,0 +1,23 @@
+# Windows 本机运行 Filebeat 时使用本配置（需要先设置环境变量 ES_PASSWORD）
+filebeat.inputs:
+  - type: filestream
+    id: bycd-app-logs
+    enabled: true
+    paths:
+      - C:/Users/54073/Desktop/BeiYuanChengDanMAS/BeiYuanChengDanMAS/logs/apps/*/*.log
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+          add_error_key: true
+
+output.elasticsearch:
+  hosts: ["http://127.0.0.1:9200"]
+  username: "elastic"
+  password: ${BYCD_PASSWORD}
+  index: "bycd-logs-%{+yyyy.MM.dd}"
+
+setup.template.enabled: false
+setup.ilm.enabled: false
+
+logging.level: info

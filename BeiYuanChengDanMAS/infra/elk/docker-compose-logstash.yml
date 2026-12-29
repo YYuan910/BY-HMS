@@ -1,0 +1,21 @@
+services:
+  logstash:
+    image: docker.elastic.co/logstash/logstash:${ELK_VERSION:-8.15.0}
+    container_name: bycd-logstash
+    restart: unless-stopped
+    environment:
+      - ES_PASSWORD=${ES_PASSWORD:-Bycd@Elk2026!}
+      - LS_JAVA_OPTS=${LS_JAVA_OPTS:--Xms512m -Xmx512m}
+    volumes:
+      - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+    ports:
+      - "127.0.0.1:5044:5044"
+    depends_on:
+      - elasticsearch
+    networks:
+      - elk
+
+  filebeat:
+    command: filebeat -e -strict.perms=false -c /usr/share/filebeat/config/filebeat-logstash.yml
+    depends_on:
+      - logstash
