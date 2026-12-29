@@ -1,0 +1,62 @@
+# Data ID: bycd-appointment.yaml
+# Group: BYCD_GROUP
+# bycd-provider-appointmentbycd-provider-appointment8004 8004
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/bycd_appointment?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${bycd.db.password}
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      validation-query: SELECT 1
+  data:
+    redis:
+      database: 2
+  cloud:
+    stream:
+      rocketmq:
+        binder:
+          name-server: 127.0.0.1:9876
+      bindings:
+        appointmentCreated-out-0:
+          destination: bycd-appointment-created
+          content-type: application/json
+        appointmentCancelled-out-0:
+          destination: bycd-appointment-cancelled
+          content-type: application/json
+
+mybatis-plus:
+  type-aliases-package: com.bycd.appointment.entity
+
+springdoc:
+  packages-to-scan: com.bycd.appointment.controller
+
+bycd:
+  appointment:
+    # 退号截止：就诊开始前多少小时
+    cancel-deadline-hours: 12
+    # 同一医院最多有效预约数（待就诊+已取号）
+    same-hospital-limit: 2
+    # 分布式锁超时，秒
+    lock-timeout-seconds: 3
+    # 下单幂等窗口，秒
+    idempotent-seconds: 600
+    # 违约多少次进黑名单
+    no-show-threshold: 3
+    # 统计违约的时间窗口，天
+    violation-window-days: 90
+    # 黑名单时长，天
+    blacklist-days: 30
+
+management:
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+  tracing:
+    sampling:
+      probability: 1.0
+

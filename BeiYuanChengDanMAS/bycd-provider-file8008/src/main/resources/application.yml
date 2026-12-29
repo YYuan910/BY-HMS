@@ -18,7 +18,7 @@ spring:
       max-request-size: 20MB
   cloud:
     nacos:
-      server-addr: 127.0.0.1:8848
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
       config:
         namespace: dev
         group: BYCD_GROUP
@@ -33,14 +33,14 @@ bycd:
   minio:
     enabled: true
     # 服务端访问地址，本机同机部署走回环最快
-    endpoint: http://127.0.0.1:9000
+    endpoint: ${MINIO_ENDPOINT:http://127.0.0.1:9000}
     # 预签名专用地址：签名串含 Host，用 127.0.0.1 签出来的地址手机打不开
-    presign-endpoint: http://10.39.188.140:9000
-    access-key: ${BYCD_ACCESS_KEY}
-    secret-key: ${BYCD_SECRET_KEY}
-    bucket: simpletest
+    presign-endpoint: ${MINIO_PUBLIC_ENDPOINT:http://127.0.0.1:9000}
+    access-key: ${MINIO_ACCESS_KEY}
+    secret-key: ${MINIO_SECRET_KEY}
+    bucket: ${MINIO_BUCKET:bycd}
     # 写进数据库、给前端 image 标签用的前缀，必须是手机能访问到的地址
-    public-base: http://10.39.188.140:9000/simpletest
+    public-base: ${MINIO_PUBLIC_BASE:http://127.0.0.1:9000/bycd}
     public-read: true
     region: us-east-1
     max-file-size: 5242880

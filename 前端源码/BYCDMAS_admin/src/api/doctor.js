@@ -218,13 +218,16 @@ export async function saveDoctor(payload) {
     return { id: p.id, created: false }
   }
 
-  // 新增医生：先创建医生端登录账号（手机号 + 初始密码 12345678），再建档案并绑定
+  // 新增医生：先创建医生端登录账号（手机号 + 由管理员设置初始密码），再建档案并绑定
   if (!p.phone || !/^1[3-9]\d{9}$/.test(p.phone)) {
     throw new Error('请填写正确的 11 位手机号')
   }
+  if (typeof p.initialPassword !== 'string' || p.initialPassword.length < 8 || p.initialPassword.length > 20) {
+    throw new Error('请设置 8-20 位初始密码')
+  }
   const accountId = await http.post('/auth/admin/accounts', {
     phone: p.phone,
-    password: '12345678',
+    password: p.initialPassword,
     nickname: p.name
   })
   body.accountId = accountId

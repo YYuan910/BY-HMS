@@ -1,0 +1,36 @@
+# Data ID: bycd-user.yaml
+# Group: BYCD_GROUP
+# bycd-provider-userbycd-provider-user8001 8001
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/bycd_user?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${bycd.db.password}
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      validation-query: SELECT 1
+
+mybatis-plus:
+  type-aliases-package: com.bycd.user.entity
+
+springdoc:
+  packages-to-scan: com.bycd.user.controller
+
+bycd:
+  user:
+    max-visit-person: 5
+
+    
+  realname:
+    juhe:
+      url: http://op.juhe.cn/idcard/index
+      key: ${REALNAME_API_KEY:}
+      timeout: 3000
+
+  crypto:
+    id-card-key: ${BYCD_ID_CARD_KEY}
+

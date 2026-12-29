@@ -1,0 +1,48 @@
+# Data ID: bycd-gateway.yaml
+# Group: BYCD_GROUP
+# bycd-gatewaybycd-gateway9527 9527
+#  StripPrefix Controller  /auth/user/doctor 
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: bycd-auth-route
+              uri: lb://bycd-auth
+              predicates:
+                - Path=/auth/**
+            - id: bycd-user-route
+              uri: lb://bycd-provider-user
+              predicates:
+                - Path=/user/**
+            - id: bycd-hospital-route
+              uri: lb://bycd-provider-hospital
+              predicates:
+                - Path=/hospital/**
+            # 检验报告由医院服务提供（report 表在 bycd_hospital 库，同库零跨库）
+            - id: bycd-report-route
+              uri: lb://bycd-provider-hospital
+              predicates:
+                - Path=/report/**
+            - id: bycd-doctor-route
+              uri: lb://bycd-provider-doctor
+              predicates:
+                - Path=/doctor/**
+            - id: bycd-appointment-route
+              uri: lb://bycd-provider-appointment
+              predicates:
+                - Path=/appointment/**
+            - id: bycd-review-route
+              uri: lb://bycd-provider-review
+              predicates:
+                - Path=/review/**
+            - id: bycd-message-route
+              uri: lb://bycd-provider-message
+              predicates:
+                - Path=/message/**
+            - id: bycd-platform-route
+              uri: lb://bycd-provider-platform
+              predicates:
+                - Path=/platform/**
+

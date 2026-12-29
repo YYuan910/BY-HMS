@@ -1,0 +1,22 @@
+# Data ID: bycd-doctor.yaml
+# Group: BYCD_GROUP
+# bycd-provider-doctorbycd-provider-doctor8003 8003
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/bycd_doctor?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${bycd.db.password}
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      validation-query: SELECT 1
+
+mybatis-plus:
+  type-aliases-package: com.bycd.doctor.entity
+
+springdoc:
+  packages-to-scan: com.bycd.doctor.controller
+

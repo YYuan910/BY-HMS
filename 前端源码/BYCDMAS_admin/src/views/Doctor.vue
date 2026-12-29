@@ -202,7 +202,11 @@
           </el-form-item>
 
           <el-form-item label="手机号" prop="phone">
-            <el-input v-model="form.phone" :placeholder="form.id ? '医生端登录手机号' : '用于登录医生端，初始密码 12345678'" maxlength="11" />
+            <el-input v-model="form.phone" :placeholder="form.id ? '医生端登录手机号' : '用于登录医生端'" maxlength="11" />
+          </el-form-item>
+
+          <el-form-item v-if="!form.id" label="初始密码" prop="initialPassword">
+            <el-input v-model="form.initialPassword" type="password" show-password autocomplete="new-password" maxlength="20" placeholder="设置 8-20 位密码，通过安全渠道告知医生" />
           </el-form-item>
 
           <el-form-item label="执业证号" prop="licenseNo">
@@ -753,6 +757,7 @@ function blankForm() {
     gender: '男',
     age: 35,
     phone: '',
+    initialPassword: '',
     licenseNo: '',
     hospital: isHospital ? currentHospital : '',
     dept: '',
@@ -767,6 +772,16 @@ function blankForm() {
 const form = reactive(blankForm())
 
 const rules = {
+  initialPassword: [{
+    validator: (_rule, value, callback) => {
+      if (!form.id && (!value || value.length < 8 || value.length > 20)) {
+        callback(new Error('请设置 8-20 位初始密码'))
+      } else {
+        callback()
+      }
+    },
+    trigger: 'blur'
+  }],
   name: [
     { required: true, message: '请输入医生姓名', trigger: 'blur' },
     { min: 2, max: 20, message: '姓名长度为 2-20 个字符', trigger: 'blur' }
@@ -843,6 +858,7 @@ async function submitForm() {
   dialog.saving = true
   try {
     const res = await saveDoctor(Object.assign({}, form))
+    form.initialPassword = ''
     dialog.visible = false
     ElMessage.success(res.created ? '已提交，医生进入待审核状态' : '医生信息已更新')
     await refreshAll()
